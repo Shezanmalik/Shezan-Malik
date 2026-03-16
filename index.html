@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liam & Scarlett — Wedding</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Cinzel:wght@400;500&family=Lato:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --olive: #6B7A45;
+  --olive-dark: #4A5630;
+  --olive-mid: #7D8E52;
+  --olive-pale: #D4E0A8;
+  --burgundy: #6B7A45;
+  --burgundy-dark: #3D5228;
+  --burgundy-light: #7D8E52;
+  --cream: #FFFFFF;
+  --parchment: #F4F8EC;
+  --warm: #F8FAF4;
+  --text: #2A3018;
+  --muted: #6B7A55;
+  --wax: #4A5630;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:#FFFFFF; font-family:'Lato',sans-serif; font-weight:300; overflow-x:hidden; min-height:100vh; }
+
+/* ══════════════════════
+   ENVELOPE INTRO
+══════════════════════ */
+#envelope-screen {
+  position:fixed; inset:0; z-index:500;
+  background: linear-gradient(160deg, #ffffff 0%, #f4f8ec 40%, #e8f0d8 100%);
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+#envelope-screen.hidden { opacity:0; visibility:hidden; pointer-events:none; }
+
+.intro-tag {
+  font-family:'Cinzel',serif;
+  font-size:10px; letter-spacing:5px; text-transform:uppercase;
+  color:rgba(74,86,48,0.6); margin-bottom:16px;
+}
+.intro-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(28px,5vw,44px); font-style:italic;
+  color:var(--olive-dark); margin-bottom:48px; text-align:center;
+  line-height:1.3;
+}
+
+/* ENVELOPE */
+.envelope-wrap {
+  position:relative; width:280px; height:200px;
+  cursor:pointer;
+  filter:drop-shadow(0 20px 40px rgba(0,0,0,0.4));
+  transition:transform 0.3s;
+}
+.envelope-wrap:hover { transform:translateY(-6px) scale(1.02); }
+
+.env-body {
+  position:absolute; inset:0;
+  background:linear-gradient(160deg, #7A8B52 0%, #5C6B3A 60%, #4A5A2A 100%);
+  border-radius:2px 2px 6px 6px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.3);
+}
+
+.env-flap-bottom {
+  position:absolute; bottom:0; left:0; right:0; height:110px;
+  background:linear-gradient(175deg, #6B7A45 0%, #55683A 100%);
+  clip-path:polygon(0 100%, 50% 0%, 100% 100%);
+}
+
+.env-flap-left {
+  position:absolute; top:0; left:0; bottom:0; width:50%;
+  background:linear-gradient(90deg, #5C6B38 0%, #6B7A45 100%);
+  clip-path:polygon(0 0, 100% 50%, 0 100%);
+}
+
+.env-flap-right {
+  position:absolute; top:0; right:0; bottom:0; width:50%;
+  background:linear-gradient(270deg, #5C6B38 0%, #6B7A45 100%);
+  clip-path:polygon(100% 0, 0 50%, 100% 100%);
+}
+
+.env-flap-top {
+  position:absolute; top:0; left:0; right:0; height:110px;
+  background:linear-gradient(175deg, #7A8B52 0%, #65763E 100%);
+  clip-path:polygon(0 0, 50% 100%, 100% 0);
+  transform-origin:top center;
+  transition:transform 0.6s cubic-bezier(0.4,0,0.2,1);
+}
+.envelope-wrap:hover .env-flap-top {
+  transform:rotateX(-140deg);
+}
+
+/* WAX SEAL */
+.wax-seal {
+  position:absolute; bottom:-18px; left:50%; transform:translateX(-50%);
+  width:52px; height:52px; border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, #b03040, var(--wax) 60%, #6a1020);
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(0,0,0,0.4), inset 0 1px 3px rgba(255,255,255,0.1);
+  z-index:5;
+}
+.wax-seal::after {
+  content:'✦';
+  color:rgba(248,243,234,0.7); font-size:18px;
+}
+
+/* FLORALS ON ENVELOPE */
+.env-floral-left {
+  position:absolute; left:-30px; bottom:-10px;
+  font-size:48px; line-height:1;
+  filter:drop-shadow(2px 4px 8px rgba(0,0,0,0.3));
+  pointer-events:none;
+}
+.env-floral-right {
+  position:absolute; right:-30px; top:-10px;
+  font-size:40px; line-height:1;
+  transform:scaleX(-1);
+  filter:drop-shadow(2px 4px 8px rgba(0,0,0,0.3));
+  pointer-events:none;
+}
+
+.click-hint {
+  margin-top:56px;
+  font-family:'Cinzel',serif;
+  font-size:11px; letter-spacing:5px; text-transform:uppercase;
+  color:rgba(74,86,48,0.5);
+  animation:pulse-hint 2s infinite;
+}
+@keyframes pulse-hint { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* ══════════════════════
+   MAIN WEBSITE
+══════════════════════ */
+#main-site {
+  opacity:0; visibility:hidden;
+  transition:opacity 0.8s ease 0.3s, visibility 0.8s ease 0.3s;
+  min-height:100vh;
+}
+#main-site.visible { opacity:1; visibility:visible; }
+
+/* BG */
+.site-bg {
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(107,122,69,0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(107,122,69,0.05) 0%, transparent 50%),
+    linear-gradient(160deg, #ffffff 0%, #f8faf4 30%, #f0f5e8 60%, #e8f0d8 100%);
+  padding:60px 20px 80px;
+}
+
+/* NAV */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  padding:16px 48px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:rgba(255,255,255,0.92); backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(107,122,69,0.15);
+}
+.nav-mono {
+  font-family:'Playfair Display',serif; font-size:20px; font-style:italic;
+  color:var(--olive); letter-spacing:1px;
+}
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { text-decoration:none; color:rgba(74,86,48,0.6); font-size:10px; letter-spacing:3px; text-transform:uppercase; transition:color 0.3s; }
+.nav-links a:hover { color:var(--olive); }
+
+/* ══ CARDS GRID LAYOUT ══ */
+.cards-container {
+  max-width:900px; margin:100px auto 0;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-template-rows:auto;
+  gap:16px;
+  position:relative;
+}
+
+/* BASE CARD */
+.card {
+  background:#FFFFFF;
+  padding:28px 24px;
+  position:relative;
+  box-shadow:0 8px 32px rgba(0,0,0,0.2), 0 2px 8px rgba(0,0,0,0.1);
+  border-radius:2px;
+  overflow:hidden;
+}
+.card::before {
+  content:'';
+  position:absolute; inset:0;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+/* CARD POSITIONS */
+.card-intro    { grid-column:1/8;  grid-row:1; transform:rotate(-1deg); }
+.card-date     { grid-column:8/13; grid-row:1; transform:rotate(1.5deg); background:#F7FAF2; }
+.card-names    { grid-column:2/9;  grid-row:2; transform:rotate(0.5deg); background:var(--olive-dark); }
+.card-details  { grid-column:8/13; grid-row:2; transform:rotate(-1deg); }
+.card-rsvp     { grid-column:1/6;  grid-row:3; transform:rotate(1deg); background:var(--burgundy-dark); }
+.card-photos   { grid-column:5/13; grid-row:3; transform:rotate(-0.5deg); }
+.card-story    { grid-column:1/13; grid-row:4; transform:rotate(0.3deg); }
+.card-footer   { grid-column:1/13; grid-row:5; background:var(--olive-dark); transform:rotate(-0.2deg); border:none; }
+
+/* CARD: INTRO */
+.card-intro .ci-tag {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:12px;
+}
+.card-intro .ci-text {
+  font-family:'Playfair Display',serif; font-size:clamp(14px,2vw,18px);
+  color:var(--text); line-height:1.7; font-style:italic;
+}
+.card-intro .ci-divider {
+  width:40px; height:1px; background:var(--burgundy); margin:14px 0; opacity:0.4;
+}
+
+/* CARD: DATE */
+.card-date .cd-month {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:8px;
+}
+.card-date .cd-day {
+  font-family:'Playfair Display',serif; font-size:clamp(48px,7vw,80px);
+  font-weight:600; color:var(--text); line-height:1;
+}
+.card-date .cd-year {
+  font-family:'Cinzel',serif; font-size:13px; letter-spacing:4px;
+  color:var(--burgundy); margin-top:4px;
+}
+.card-date .cd-time {
+  font-size:11px; letter-spacing:2px; color:var(--muted);
+  text-transform:uppercase; margin-top:12px;
+}
+
+/* CARD: NAMES — olive dark */
+.card-names .cn-join {
+  font-family:'Cinzel',serif; font-size:9px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--olive-pale); opacity:0.6; margin-bottom:12px;
+}
+.card-names .cn-bride {
+  font-family:'Playfair Display',serif; font-size:clamp(36px,5vw,60px);
+  font-style:italic; color:#ffffff; line-height:1;
+}
+.card-names .cn-amp {
+  font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,44px);
+  color:rgba(255,255,255,0.5); line-height:1;
+}
+.card-names .cn-groom {
+  font-family:'Playfair Display',serif; font-size:clamp(36px,5vw,60px);
+  font-style:italic; color:#ffffff; line-height:1;
+}
+.cn-floral {
+  position:absolute; right:-10px; top:-10px;
+  font-size:80px; opacity:0.08; pointer-events:none;
+  transform:rotate(15deg);
+}
+
+/* CARD: DETAILS */
+.card-details .cdet-title {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--burgundy); margin-bottom:16px; border-bottom:1px solid var(--parchment); padding-bottom:8px;
+}
+.detail-row { display:flex; gap:10px; align-items:flex-start; margin-bottom:14px; }
+.detail-icon { font-size:16px; flex-shrink:0; margin-top:2px; }
+.detail-text-main { font-family:'Playfair Display',serif; font-size:14px; font-style:italic; color:var(--text); }
+.detail-text-sub { font-size:11px; color:var(--muted); margin-top:2px; line-height:1.5; }
+
+.click-details-btn {
+  display:inline-block; margin-top:12px;
+  background:var(--burgundy); color:var(--cream);
+  padding:10px 20px; font-size:9px; letter-spacing:3px; text-transform:uppercase;
+  font-family:'Cinzel',serif; border:none; cursor:pointer;
+  border-radius:50px; transition:background 0.3s;
+  text-decoration:none;
+}
+.click-details-btn:hover { background:var(--burgundy-light); }
+
+/* CARD: RSVP — burgundy dark */
+.card-rsvp .cr-script {
+  font-family:'Playfair Display',serif; font-size:clamp(28px,4vw,44px);
+  font-style:italic; color:#ffffff; line-height:1.1; margin-bottom:4px;
+}
+.card-rsvp .cr-here {
+  font-family:'Playfair Display',serif; font-size:clamp(20px,3vw,32px);
+  font-style:italic; color:rgba(255,255,255,0.7); margin-bottom:20px;
+}
+.card-rsvp .cr-tag {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:4px; text-transform:uppercase;
+  color:rgba(255,255,255,0.4); margin-bottom:20px;
+}
+
+.rsvp-btn-fancy {
+  display:inline-flex; align-items:center; gap:12px;
+  background:transparent; border:1px solid rgba(248,243,234,0.3);
+  color:var(--cream); padding:14px 32px;
+  font-family:'Cinzel',serif; font-size:10px; letter-spacing:4px; text-transform:uppercase;
+  cursor:pointer; text-decoration:none;
+  position:relative; overflow:hidden;
+  transition:all 0.4s;
+}
+.rsvp-btn-fancy::before {
+  content:''; position:absolute; inset:0;
+  background:rgba(248,243,234,0.08);
+  transform:scaleX(0); transform-origin:left;
+  transition:transform 0.4s;
+}
+.rsvp-btn-fancy:hover::before { transform:scaleX(1); }
+.rsvp-btn-fancy:hover { border-color:rgba(248,243,234,0.7); }
+.rsvp-btn-icon { font-size:16px; }
+.rsvp-arrow { transition:transform 0.3s; }
+.rsvp-btn-fancy:hover .rsvp-arrow { transform:translateX(5px); }
+
+/* CARD: PHOTOS (polaroid grid) */
+.card-photos .cp-tag {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--muted); margin-bottom:16px;
+}
+.polaroids {
+  display:flex; gap:12px; flex-wrap:wrap;
+}
+.polaroid {
+  background:white; padding:8px 8px 24px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.15);
+  transition:transform 0.3s;
+  flex:1; min-width:80px;
+}
+.polaroid:nth-child(1){ transform:rotate(-3deg); }
+.polaroid:nth-child(2){ transform:rotate(2deg); }
+.polaroid:nth-child(3){ transform:rotate(-1.5deg); }
+.polaroid:hover{ transform:rotate(0deg) scale(1.05) !important; z-index:10; }
+.polaroid-img {
+  width:100%; aspect-ratio:1;
+  overflow:hidden; background:linear-gradient(135deg,#C8D4A0,#8B9A68);
+  display:flex; align-items:center; justify-content:center;
+}
+.polaroid-img img { width:100%; height:100%; object-fit:cover; display:none; }
+.polaroid-img img.loaded { display:block; }
+.polaroid-placeholder { font-size:24px; opacity:0.4; }
+.polaroid-caption {
+  text-align:center; margin-top:6px;
+  font-family:'Playfair Display',serif; font-size:10px;
+  font-style:italic; color:var(--muted);
+}
+
+/* CARD: STORY */
+.card-story { display:grid; grid-template-columns:1fr 1fr; gap:32px; align-items:center; }
+.cs-left .cs-tag {
+  font-family:'Cinzel',serif; font-size:8px; letter-spacing:5px; text-transform:uppercase;
+  color:var(--burgundy); margin-bottom:12px;
+}
+.cs-left .cs-heading {
+  font-family:'Playfair Display',serif; font-size:clamp(24px,3vw,38px);
+  color:var(--text); line-height:1.2; margin-bottom:16px;
+}
+.cs-left .cs-heading em { font-style:italic; color:var(--burgundy); }
+.cs-left .cs-text { font-size:14px; color:var(--muted); line-height:1.9; }
+.cs-right { display:flex; flex-direction:column; gap:16px; }
+.cs-timeline-item { display:flex; gap:16px; align-items:flex-start; }
+.cs-year {
+  font-family:'Playfair Display',serif; font-size:28px; color:var(--olive);
+  font-weight:600; line-height:1; min-width:64px;
+}
+.cs-content h4 {
+  font-family:'Playfair Display',serif; font-size:16px; font-style:italic;
+  color:var(--text); margin-bottom:3px;
+}
+.cs-content p { font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* CARD: FOOTER — olive dark */
+.card-footer {
+  text-align:center; padding:36px 24px;
+  display:flex; flex-direction:column; align-items:center; gap:10px;
+}
+.cf-names {
+  font-family:'Cinzel',serif; font-size:16px; letter-spacing:6px;
+  color:#ffffff; text-transform:uppercase;
+}
+.cf-date { font-size:11px; letter-spacing:4px; color:rgba(255,255,255,0.5); text-transform:uppercase; }
+.cf-hash { font-size:12px; color:rgba(255,255,255,0.4); letter-spacing:2px; }
+
+/* COUNTDOWN RIBBON */
+.countdown-ribbon {
+  background:var(--olive-dark); padding:20px 48px;
+  display:flex; justify-content:center; gap:0;
+  border-top:1px solid rgba(200,212,160,0.1);
+  border-bottom:1px solid rgba(200,212,160,0.1);
+  margin:16px 0;
+  position:relative;
+}
+.cd-item { text-align:center; padding:0 32px; position:relative; }
+.cd-item:not(:last-child)::after {
+  content:'·'; position:absolute; right:0; top:50%; transform:translateY(-50%);
+  color:var(--olive-pale); opacity:0.3; font-size:20px;
+}
+.cd-num {
+  font-family:'Playfair Display',serif; font-size:40px; font-weight:600;
+  color:#ffffff; line-height:1; display:block;
+}
+.cd-lbl { font-size:8px; letter-spacing:4px; text-transform:uppercase; color:rgba(255,255,255,0.5); margin-top:4px; display:block; }
+
+/* ══ EDITOR PANEL ══ */
+#editor-toggle {
+  position:fixed; bottom:28px; right:28px; z-index:9999;
+  background:var(--burgundy); color:var(--cream);
+  border:none; width:52px; height:52px; border-radius:50%;
+  font-size:20px; cursor:pointer;
+  box-shadow:0 6px 20px rgba(123,29,46,0.5);
+  transition:transform 0.2s,box-shadow 0.2s;
+  display:flex; align-items:center; justify-content:center;
+}
+#editor-toggle:hover { transform:scale(1.1); }
+
+#editor-panel {
+  position:fixed; top:0; right:-420px; width:420px; height:100vh;
+  background:var(--warm); z-index:9998;
+  box-shadow:-6px 0 32px rgba(0,0,0,0.15);
+  transition:right 0.4s cubic-bezier(0.4,0,0.2,1);
+  display:flex; flex-direction:column; overflow:hidden;
+}
+#editor-panel.open { right:0; }
+
+.ep-header { background:var(--burgundy-dark); padding:26px 24px 18px; flex-shrink:0; }
+.ep-header h2 { font-family:'Playfair Display',serif; font-size:22px; font-style:italic; color:var(--cream); margin-bottom:3px; }
+.ep-header p { font-size:11px; color:rgba(248,243,234,0.4); letter-spacing:1px; }
+
+.ep-tabs { display:flex; background:var(--parchment); border-bottom:1px solid rgba(107,30,46,0.1); flex-shrink:0; }
+.ep-tab { flex:1; padding:12px 4px; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); border:none; background:none; cursor:pointer; transition:all 0.2s; border-bottom:2px solid transparent; }
+.ep-tab.active { color:var(--burgundy); border-bottom-color:var(--burgundy); background:var(--warm); }
+
+.ep-body { flex:1; overflow-y:auto; padding:20px 22px; }
+.ep-sec { margin-bottom:24px; }
+.ep-sec-title { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--burgundy); margin-bottom:11px; padding-bottom:7px; border-bottom:1px solid var(--parchment); }
+
+.ef { margin-bottom:13px; }
+.ef label { display:block; font-size:10px; color:var(--muted); letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; }
+.ef input,.ef select,.ef textarea { width:100%; padding:10px 12px; border:1px solid var(--parchment); background:#fdfaf6; font-family:'Lato',sans-serif; font-size:13px; color:var(--text); outline:none; transition:border-color 0.2s; border-radius:2px; }
+.ef input:focus,.ef select:focus,.ef textarea:focus { border-color:var(--burgundy); background:white; }
+.ef textarea { resize:vertical; min-height:70px; }
+
+.tab-c { display:none; }
+.tab-c.active { display:block; }
+
+.info-box { background:#fdf6ee; border:1px solid rgba(123,29,46,0.15); padding:12px; border-radius:2px; margin-top:7px; }
+.info-box p { font-size:11px; color:var(--muted); line-height:1.8; }
+
+.color-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.ci { display:flex; align-items:center; gap:8px; }
+.ci input[type=color] { width:36px; height:32px; border:1px solid var(--parchment); border-radius:2px; cursor:pointer; padding:2px; background:white; }
+.ci span { font-size:11px; color:var(--muted); }
+
+.theme-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
+.theme-btn { padding:10px 6px; font-size:9px; letter-spacing:2px; text-transform:uppercase; border:1px solid var(--parchment); background:var(--warm); color:var(--muted); cursor:pointer; transition:all 0.2s; border-radius:2px; }
+.theme-btn:hover { border-color:var(--burgundy); color:var(--burgundy); }
+
+.photo-drop { border:2px dashed var(--parchment); padding:20px; text-align:center; cursor:pointer; transition:all 0.2s; border-radius:2px; position:relative; margin-bottom:12px; }
+.photo-drop:hover { border-color:var(--burgundy); background:#fdf9f5; }
+.photo-drop input { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100%; }
+.photo-drop .icon { font-size:24px; margin-bottom:6px; }
+.photo-drop p { font-size:12px; color:var(--muted); }
+
+.prev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
+.prev-item { aspect-ratio:1; background:var(--parchment); border-radius:2px; overflow:hidden; position:relative; }
+.prev-item img { width:100%; height:100%; object-fit:cover; }
+.prev-item button { position:absolute; top:3px; right:3px; background:rgba(42,32,24,0.7); color:white; border:none; width:18px; height:18px; border-radius:50%; font-size:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+
+.save-btn { width:100%; background:var(--olive-dark); color:var(--olive-pale); border:none; padding:14px; font-family:'Lato',sans-serif; font-size:10px; font-weight:400; letter-spacing:3px; text-transform:uppercase; cursor:pointer; transition:background 0.2s; margin-top:8px; border-radius:2px; }
+.save-btn:hover { background:var(--olive); }
+
+
+/* HIGHLIGHTS */
+.highlight-olive {
+  color: var(--olive-dark);
+  font-weight: 600;
+  position: relative;
+}
+.highlight-olive::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 2px;
+  background: var(--olive);
+  border-radius: 2px;
+}
+
+.highlight-burg {
+  color: var(--burgundy);
+  font-style: italic;
+}
+
+/* NAV HIGHLIGHTS */
+.nav-links a {
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--olive);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* SECTION HEADINGS HIGHLIGHT */
+.ci-tag .hl,
+.ep-sec-title .hl,
+.cdet-title .hl,
+.cp-tag .hl,
+.cs-tag .hl,
+.cd-month .hl,
+.cn-join .hl,
+.cr-tag .hl,
+.cf-names .hl {
+  color: var(--olive);
+}
+
+/* CARD TOP ACCENT LINE — colored */
+.card-intro::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), var(--olive-pale)); }
+.card-date::after     { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--burgundy), var(--burgundy-light)); }
+.card-names::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive-pale), var(--olive)); }
+.card-details::after  { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), transparent); }
+.card-rsvp::after     { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive-pale), var(--olive-mid)); }
+.card-photos::after   { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), var(--olive-pale)); }
+.card-story::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--burgundy), var(--olive)); }
+
+/* SECTION TAG HIGHLIGHT */
+.ci-tag    { color: var(--olive-dark) !important; font-weight:500; letter-spacing:4px; }
+.cdet-title{ color: var(--olive-dark) !important; font-weight:600; }
+.cp-tag    { color: var(--olive-dark) !important; font-weight:600; }
+.cs-tag    { color: var(--olive-dark) !important; font-weight:600; }
+.cn-join   { color: var(--olive-pale) !important; }
+.cr-tag    { color: var(--olive-pale) !important; font-weight:500; }
+
+/* NAMES CARD — bride/groom highlight */
+.cn-bride  { color: #FFFFFF !important; }
+.cn-groom  { color: var(--olive-pale) !important; }
+.cn-amp    { color: rgba(200,212,160,0.4) !important; }
+
+/* DATE CARD — day number highlight */
+.cd-day    { color: var(--olive-dark) !important; }
+.cd-year   { color: var(--burgundy) !important; font-weight:600; }
+.cd-month  { color: var(--muted) !important; font-weight:600; letter-spacing:5px; }
+
+/* RSVP CARD script highlight */
+.cr-script { color: #FFFFFF !important; }
+.cr-here   { color: var(--olive-pale) !important; }
+
+/* FOOTER highlight */
+.cf-names  { color: var(--olive-pale) !important; letter-spacing:8px; }
+.cf-date   { color: rgba(200,212,160,0.6) !important; }
+.cf-hash   { color: var(--olive-pale) !important; opacity:0.6; }
+
+/* COUNTDOWN highlight */
+.cd-num    { color: var(--olive-pale) !important; }
+.cd-lbl    { color: rgba(200,212,160,0.5) !important; }
+
+/* BACK BUTTON */
+#back-btn {
+  position:fixed; bottom:28px; left:28px; z-index:9999;
+  background:white; color:var(--olive-dark);
+  border:1px solid rgba(107,122,69,0.25);
+  width:52px; height:52px; border-radius:50%;
+  font-size:18px; cursor:pointer;
+  box-shadow:0 4px 16px rgba(107,122,69,0.15);
+  transition:all 0.25s;
+  display:none; align-items:center; justify-content:center;
+}
+#back-btn:hover { background:var(--olive-dark); color:white; transform:scale(1.08); }
+#back-btn.visible { display:flex; }
+#back-btn-tooltip {
+  position:fixed; bottom:90px; left:28px;
+  background:var(--olive-dark); color:white;
+  padding:6px 14px; font-size:10px; letter-spacing:2px; text-transform:uppercase;
+  border-radius:2px; opacity:0; pointer-events:none;
+  transition:opacity 0.2s; white-space:nowrap; z-index:9999;
+}
+#back-btn:hover + #back-btn-tooltip,
+#back-btn-tooltip.show { opacity:1; }
+/* HIGHLIGHTS */
+.highlight-olive {
+  color: var(--olive-dark);
+  font-weight: 600;
+  position: relative;
+}
+.highlight-olive::after {
+  content: '';
+  position: absolute;
+  bottom: -3px; left: 0; right: 0;
+  height: 2px;
+  background: var(--olive);
+  border-radius: 2px;
+}
+
+.highlight-burg {
+  color: var(--burgundy);
+  font-style: italic;
+}
+
+/* NAV HIGHLIGHTS */
+.nav-links a {
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--olive);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* SECTION HEADINGS HIGHLIGHT */
+.ci-tag .hl,
+.ep-sec-title .hl,
+.cdet-title .hl,
+.cp-tag .hl,
+.cs-tag .hl,
+.cd-month .hl,
+.cn-join .hl,
+.cr-tag .hl,
+.cf-names .hl {
+  color: var(--olive);
+}
+
+/* CARD TOP ACCENT LINE — colored */
+.card-intro::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), var(--olive-pale)); }
+.card-date::after     { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--burgundy), var(--burgundy-light)); }
+.card-names::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive-pale), var(--olive)); }
+.card-details::after  { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), transparent); }
+.card-rsvp::after     { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive-pale), var(--olive-mid)); }
+.card-photos::after   { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--olive), var(--olive-pale)); }
+.card-story::after    { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg, var(--burgundy), var(--olive)); }
+
+/* SECTION TAG HIGHLIGHT */
+.ci-tag    { color: var(--olive-dark) !important; font-weight:500; letter-spacing:4px; }
+.cdet-title{ color: var(--olive-dark) !important; font-weight:600; }
+.cp-tag    { color: var(--olive-dark) !important; font-weight:600; }
+.cs-tag    { color: var(--olive-dark) !important; font-weight:600; }
+.cn-join   { color: var(--olive-pale) !important; }
+.cr-tag    { color: var(--olive-pale) !important; font-weight:500; }
+
+/* NAMES CARD — bride/groom highlight */
+.cn-bride  { color: #FFFFFF !important; }
+.cn-groom  { color: var(--olive-pale) !important; }
+.cn-amp    { color: rgba(200,212,160,0.4) !important; }
+
+/* DATE CARD — day number highlight */
+.cd-day    { color: var(--olive-dark) !important; }
+.cd-year   { color: var(--burgundy) !important; font-weight:600; }
+.cd-month  { color: var(--muted) !important; font-weight:600; letter-spacing:5px; }
+
+/* RSVP CARD script highlight */
+.cr-script { color: #FFFFFF !important; }
+.cr-here   { color: var(--olive-pale) !important; }
+
+/* FOOTER highlight */
+.cf-names  { color: var(--olive-pale) !important; letter-spacing:8px; }
+.cf-date   { color: rgba(200,212,160,0.6) !important; }
+.cf-hash   { color: var(--olive-pale) !important; opacity:0.6; }
+
+/* COUNTDOWN highlight */
+.cd-num    { color: var(--olive-pale) !important; }
+.cd-lbl    { color: rgba(200,212,160,0.5) !important; }
+
+/* BACK BUTTON */
+#back-btn {
+  position:fixed;
+  bottom:28px;
+  left:28px;
+  z-index:9999;
+  background:#FFFFFF;
+  color:var(--olive-dark);
+  border:1px solid rgba(107,122,69,0.25);
+  padding:12px 22px;
+  font-family:'Cinzel',serif;
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  cursor:pointer;
+  display:none;
+  align-items:center;
+  gap:10px;
+  border-radius:2px;
+  box-shadow:0 4px 16px rgba(107,122,69,0.15);
+  transition:all 0.3s;
+}
+#back-btn:hover {
+  background:var(--olive-dark);
+  color:#FFFFFF;
+  border-color:var(--olive-dark);
+}
+#back-btn.visible { display:flex; }
+
+/* TOAST */
+.toast { position:fixed; bottom:90px; left:50%; transform:translateX(-50%) translateY(16px); background:var(--olive-dark); color:#FFFFFF; padding:12px 28px; font-size:11px; letter-spacing:2px; text-transform:uppercase; border:1px solid rgba(200,212,160,0.2); opacity:0; transition:all 0.3s; z-index:9999; pointer-events:none; border-radius:2px; }
+.toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:14px 20px;} .nav-links{gap:20px;}
+  .cards-container{grid-template-columns:1fr;margin-top:80px;gap:12px;}
+  .card-intro,.card-date,.card-names,.card-details,.card-rsvp,.card-photos,.card-story,.card-footer{grid-column:1;grid-row:auto;transform:rotate(0deg) !important;}
+  .card-story{grid-template-columns:1fr;}
+  .countdown-ribbon{padding:16px 16px;gap:0;} .cd-item{padding:0 16px;} .cd-num{font-size:28px;}
+  #editor-panel{width:100%;right:-100%;}
+  .polaroids{gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast">✓ Applied!</div>
+<button id="editor-toggle" title="Edit Website">✏️</button>
+<button id="back-btn" onclick="goBack()">← Back to Invitation</button>
+
+<!-- ══ EDITOR PANEL ══ -->
+<div id="editor-panel">
+  <div class="ep-header">
+    <h2>Website Editor</h2>
+    <p>Fill the form — updates live instantly</p>
+  </div>
+  <div class="ep-tabs">
+    <button class="ep-tab active" onclick="switchTab('couple',this)">Couple</button>
+    <button class="ep-tab" onclick="switchTab('events',this)">Events</button>
+    <button class="ep-tab" onclick="switchTab('photos',this)">Photos</button>
+    <button class="ep-tab" onclick="switchTab('style',this)">Style</button>
+  </div>
+  <div class="ep-body">
+
+    <!-- COUPLE TAB -->
+    <div class="tab-c active" id="tab-couple">
+      <div class="ep-sec">
+        <div class="ep-sec-title">Bride & Groom</div>
+        <div class="ef"><label>Bride's Name</label><input id="f-bride" placeholder="e.g. Scarlett" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Groom's Name</label><input id="f-groom" placeholder="e.g. Liam" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Wedding Hashtag</label><input id="f-hashtag" placeholder="e.g. #LiamAndScarlett2026" oninput="liveUpdate()"></div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Wedding Details</div>
+        <div class="ef"><label>Wedding Date</label><input type="date" id="f-date" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Time</label><input id="f-time" placeholder="e.g. 5:45 PM" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Venue Name</label><input id="f-venue" placeholder="e.g. Cable Bay Vineyard" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Location</label><input id="f-location" placeholder="e.g. Waiheke Island" oninput="liveUpdate()"></div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Love Story</div>
+        <div class="ef"><label>Short Description</label><textarea id="f-story" placeholder="Write your love story here..." oninput="liveUpdate()"></textarea></div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">💌 Google Form — RSVP</div>
+        <div class="ef">
+          <label>Paste Your Google Form Link</label>
+          <input id="f-gform" placeholder="https://forms.gle/xxxxxxxx" oninput="liveUpdate()">
+        </div>
+        <div class="info-box">
+          <p>
+            <strong style="color:var(--burgundy);">How to get your Google Form link:</strong><br>
+            1. Go to forms.google.com<br>
+            2. Create a new form<br>
+            3. Click Send → Copy Link<br>
+            4. Paste it above ✅<br><br>
+            All guest responses are saved to <strong style="color:var(--olive);">Google Sheets</strong> automatically!
+          </p>
+        </div>
+      </div>
+      <button class="save-btn" onclick="saveFile()">⬇ Download Updated Website</button>
+    </div>
+
+    <!-- EVENTS TAB -->
+    <div class="tab-c" id="tab-events">
+      <div class="ep-sec">
+        <div class="ep-sec-title">Event 1 — Mehndi</div>
+        <div class="ef"><label>Event Name</label><input id="e1-name" placeholder="Mehndi Ceremony" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Date</label><input type="date" id="e1-date" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Time</label><input id="e1-time" placeholder="7:00 PM" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Venue</label><input id="e1-venue" placeholder="Venue Name" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Address</label><input id="e1-addr" placeholder="Area, City" oninput="liveUpdate()"></div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Event 2 — Nikah / Reception</div>
+        <div class="ef"><label>Event Name</label><input id="e2-name" placeholder="Nikah & Reception" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Date</label><input type="date" id="e2-date" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Time</label><input id="e2-time" placeholder="5:00 PM" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Venue</label><input id="e2-venue" placeholder="Venue Name" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Address</label><input id="e2-addr" placeholder="Area, City" oninput="liveUpdate()"></div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Event 3 — Walima</div>
+        <div class="ef"><label>Event Name</label><input id="e3-name" placeholder="Walima" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Date</label><input type="date" id="e3-date" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Time</label><input id="e3-time" placeholder="7:00 PM" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Venue</label><input id="e3-venue" placeholder="Venue Name" oninput="liveUpdate()"></div>
+        <div class="ef"><label>Address</label><input id="e3-addr" placeholder="Area, City" oninput="liveUpdate()"></div>
+      </div>
+      <button class="save-btn" onclick="saveFile()">⬇ Download Updated Website</button>
+    </div>
+
+    <!-- PHOTOS TAB -->
+    <div class="tab-c" id="tab-photos">
+      <div class="ep-sec">
+        <div class="ep-sec-title">Envelope Background Photo</div>
+        <div class="photo-drop" onclick="document.getElementById('env-upload').click()">
+          <input type="file" id="env-upload" accept="image/*" onchange="uploadEnvBg(this)">
+          <div class="icon">🖼️</div>
+          <p>Click to upload envelope background photo</p>
+        </div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Gallery Photos (up to 3)</div>
+        <div class="photo-drop" onclick="document.getElementById('gallery-upload').click()">
+          <input type="file" id="gallery-upload" accept="image/*" multiple onchange="uploadGallery(this)">
+          <div class="icon">📸</div>
+          <p>Click to upload polaroid gallery photos<br><small>Select up to 3 photos</small></p>
+        </div>
+        <div class="prev-grid" id="gallery-preview"></div>
+      </div>
+      <button class="save-btn" onclick="saveFile()">⬇ Download Updated Website</button>
+    </div>
+
+    <!-- STYLE TAB -->
+    <div class="tab-c" id="tab-style">
+      <div class="ep-sec">
+        <div class="ep-sec-title">Color Theme</div>
+        <div class="color-grid">
+          <div class="ef"><label>Primary (Olive)</label><div class="ci"><input type="color" id="c-olive" value="#6B7A45" oninput="updateColors()"><span>Main Color</span></div></div>
+          <div class="ef"><label>Accent (Burgundy)</label><div class="ci"><input type="color" id="c-burg" value="#7B1D2E" oninput="updateColors()"><span>Accent</span></div></div>
+          <div class="ef"><label>Background</label><div class="ci"><input type="color" id="c-bg" value="#4a5630" oninput="updateColors()"><span>Background</span></div></div>
+          <div class="ef"><label>Card Color</label><div class="ci"><input type="color" id="c-card" value="#F8F3EA" oninput="updateColors()"><span>Cards</span></div></div>
+        </div>
+      </div>
+      <div class="ep-sec">
+        <div class="ep-sec-title">Quick Theme Presets</div>
+        <div class="theme-grid">
+          <button class="theme-btn" onclick="applyTheme('burgundy-olive')">🍷 Burgundy Olive</button>
+          <button class="theme-btn" onclick="applyTheme('navy-gold')">💙 Navy Gold</button>
+          <button class="theme-btn" onclick="applyTheme('sage-blush')">🌸 Sage Blush</button>
+          <button class="theme-btn" onclick="applyTheme('forest-ivory')">🌲 Forest Ivory</button>
+        </div>
+      </div>
+      <button class="save-btn" onclick="saveFile()">⬇ Download Updated Website</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ ENVELOPE SCREEN ══ -->
+<div id="envelope-screen">
+  <p class="intro-tag"><span class="highlight-olive">Introducing</span></p>
+  <p class="intro-title" id="intro-title">the <span class="highlight-burg" id="intro-name">James'</span></p>
+
+  <div class="envelope-wrap" onclick="openEnvelope()">
+    <div class="env-body"></div>
+    <div class="env-flap-left"></div>
+    <div class="env-flap-right"></div>
+    <div class="env-flap-bottom"></div>
+    <div class="env-flap-top"></div>
+    <div class="wax-seal"></div>
+    <div class="env-floral-left">🌿</div>
+    <div class="env-floral-right">🌺</div>
+  </div>
+
+  <p class="click-hint">Click to <span class="highlight-olive">Open</span>...</p>
+</div>
+
+<!-- ══ MAIN SITE ══ -->
+<div id="main-site">
+  <nav>
+    <div class="nav-mono" id="nav-mono">L & S</div>
+    <ul class="nav-links">
+      <li><a href="#story">Our Story</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#rsvp">RSVP</a></li>
+    </ul>
+  </nav>
+
+  <div class="site-bg" id="site-bg">
+
+    <!-- COUNTDOWN RIBBON -->
+    <div class="countdown-ribbon">
+      <div class="cd-item"><span class="cd-num" id="cd-days">00</span><span class="cd-lbl">Days</span></div>
+      <div class="cd-item"><span class="cd-num" id="cd-hrs">00</span><span class="cd-lbl">Hours</span></div>
+      <div class="cd-item"><span class="cd-num" id="cd-min">00</span><span class="cd-lbl">Minutes</span></div>
+      <div class="cd-item"><span class="cd-num" id="cd-sec">00</span><span class="cd-lbl">Seconds</span></div>
+    </div>
+
+    <div class="cards-container">
+
+      <!-- CARD: INTRO -->
+      <div class="card card-intro">
+        <p class="ci-tag">Please join us for the wedding of</p>
+        <div class="ci-divider"></div>
+        <p class="ci-text" id="ci-text">Two families, one celebration of love. You are warmly invited to witness the beginning of their forever.</p>
+      </div>
+
+      <!-- CARD: DATE -->
+      <div class="card card-date">
+        <p class="cd-month" id="cd-month">August</p>
+        <p class="cd-day" id="cd-day">11</p>
+        <p class="cd-year" id="cd-year">2026</p>
+        <p class="cd-time" id="cd-time">At 5:45 PM</p>
+      </div>
+
+      <!-- CARD: NAMES -->
+      <div class="card card-names" id="card-names">
+        <div class="cn-floral">🌿</div>
+        <p class="cn-join">The Wedding of</p>
+        <p class="cn-bride" id="cn-bride">Scarlett</p>
+        <p class="cn-amp">&</p>
+        <p class="cn-groom" id="cn-groom">Liam</p>
+      </div>
+
+      <!-- CARD: DETAILS -->
+      <div class="card card-details" id="details">
+        <p class="cdet-title">Venue & Events</p>
+        <div id="events-list">
+          <div class="detail-row">
+            <div class="detail-icon">📍</div>
+            <div>
+              <div class="detail-text-main" id="d-venue">Cable Bay Vineyard</div>
+              <div class="detail-text-sub" id="d-location">Waiheke Island</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">🌹</div>
+            <div>
+              <div class="detail-text-main" id="d-e1">Mehndi Ceremony</div>
+              <div class="detail-text-sub" id="d-e1-sub">7:00 PM · Bride's Residence</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">✨</div>
+            <div>
+              <div class="detail-text-main" id="d-e2">Nikah & Reception</div>
+              <div class="detail-text-sub" id="d-e2-sub">5:00 PM · Main Venue</div>
+            </div>
+          </div>
+          <div class="detail-row">
+            <div class="detail-icon">🌸</div>
+            <div>
+              <div class="detail-text-main" id="d-e3">Walima</div>
+              <div class="detail-text-sub" id="d-e3-sub">7:00 PM · Groom's Residence</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: RSVP -->
+      <div class="card card-rsvp" id="rsvp">
+        <p class="cr-tag">Kindly</p>
+        <p class="cr-script">RSVP</p>
+        <p class="cr-here">Here</p>
+        <a id="rsvp-btn" href="#" target="_blank" class="rsvp-btn-fancy" onclick="return doRsvp()">
+          <span class="rsvp-btn-icon">💌</span>
+          <span>RSVP Now</span>
+          <span class="rsvp-arrow">→</span>
+        </a>
+      </div>
+
+      <!-- CARD: PHOTOS -->
+      <div class="card card-photos" id="gallery">
+        <p class="cp-tag">Our Moments</p>
+        <div class="polaroids">
+          <div class="polaroid">
+            <div class="polaroid-img"><img id="g1" src="" alt=""><div class="polaroid-placeholder">🤍</div></div>
+            <p class="polaroid-caption">Together</p>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-img"><img id="g2" src="" alt=""><div class="polaroid-placeholder">🌿</div></div>
+            <p class="polaroid-caption">Our Day</p>
+          </div>
+          <div class="polaroid">
+            <div class="polaroid-img"><img id="g3" src="" alt=""><div class="polaroid-placeholder">🌺</div></div>
+            <p class="polaroid-caption">Forever</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD: STORY -->
+      <div class="card card-story" id="story">
+        <div class="cs-left">
+          <p class="cs-tag">Our Love Story</p>
+          <h2 class="cs-heading">A story <em>written in the stars</em></h2>
+          <p class="cs-text" id="story-text">Two souls, one city, a thousand small coincidences that could only have been fate. What began as a chance encounter slowly blossomed into the greatest adventure of our lives.</p>
+        </div>
+        <div class="cs-right">
+          <div class="cs-timeline-item"><div class="cs-year">01</div><div class="cs-content"><h4>First Meeting</h4><p>A mutual friend's gathering that changed everything.</p></div></div>
+          <div class="cs-timeline-item"><div class="cs-year">02</div><div class="cs-content"><h4>First Trip Together</h4><p>Mountains, valleys, and a love that kept growing.</p></div></div>
+          <div class="cs-timeline-item"><div class="cs-year">03</div><div class="cs-content"><h4>The Proposal</h4><p>Rooftop, fairy lights, a question answered with tears of joy.</p></div></div>
+          <div class="cs-timeline-item"><div class="cs-year">04</div><div class="cs-content"><h4>Forever Begins</h4><p>The wedding of our dreams — and you're part of it.</p></div></div>
+        </div>
+      </div>
+
+      <!-- CARD: FOOTER -->
+      <div class="card card-footer">
+        <p class="cf-names" id="cf-names">LIAM & SCARLETT</p>
+        <p class="cf-date" id="cf-date">08 · 11 · 26</p>
+        <p class="cf-hash" id="cf-hash">#LiamAndScarlett2026</p>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+
+// ── BACK BUTTON ──
+function goBack() {
+  if (document.referrer && document.referrer !== '') {
+    window.history.back();
+  } else {
+    window.close();
+  }
+}
+
+// Show back button only on main site (after envelope opens)
+const origOpenEnv = window.openEnvelope;
+function openEnvelope() {
+  setTimeout(() => {
+    document.getElementById('envelope-screen').classList.add('hidden');
+    document.getElementById('main-site').classList.add('visible');
+    // Show back button if came from external link
+    if (document.referrer || window.history.length > 1) {
+      document.getElementById('back-btn').classList.add('visible');
+    }
+  }, 400);
+}
+
+// ── ENVELOPE OPEN ── (overridden above)
+function openEnvelope() {
+  setTimeout(() => {
+    document.getElementById('envelope-screen').classList.add('hidden');
+    document.getElementById('main-site').classList.add('visible');
+    document.getElementById('back-btn').classList.add('visible');
+  }, 400);
+}
+
+// ── BACK BUTTON ──
+function goBack() {
+  document.getElementById('main-site').classList.remove('visible');
+  document.getElementById('envelope-screen').classList.remove('hidden');
+  document.getElementById('back-btn').classList.remove('visible');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── EDITOR TOGGLE ──
+let editorOpen = false;
+document.getElementById('editor-toggle').onclick = () => {
+  editorOpen = !editorOpen;
+  document.getElementById('editor-panel').classList.toggle('open', editorOpen);
+  document.getElementById('editor-toggle').textContent = editorOpen ? '✕' : '✏️';
+};
+
+// ── TABS ──
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-c').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.ep-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  el.classList.add('active');
+}
+
+// ── LIVE UPDATE ──
+function liveUpdate() {
+  const bride   = document.getElementById('f-bride').value   || 'Scarlett';
+  const groom   = document.getElementById('f-groom').value   || 'Liam';
+  const hashtag = document.getElementById('f-hashtag').value || '#LiamAndScarlett2026';
+  const dateVal = document.getElementById('f-date').value;
+  const time    = document.getElementById('f-time').value    || '5:45 PM';
+  const venue   = document.getElementById('f-venue').value   || 'Cable Bay Vineyard';
+  const loc     = document.getElementById('f-location').value|| 'Waiheke Island';
+  const story   = document.getElementById('f-story').value;
+  const gform   = document.getElementById('f-gform').value.trim();
+
+  // Names
+  document.getElementById('cn-bride').textContent  = bride;
+  document.getElementById('cn-groom').textContent  = groom;
+  document.getElementById('nav-mono').textContent  = bride[0] + ' & ' + groom[0];
+  document.getElementById('cf-names').textContent  = groom.toUpperCase() + ' & ' + bride.toUpperCase();
+  document.getElementById('cf-hash').textContent   = hashtag;
+  document.getElementById('intro-name').textContent = groom + 's\'';
+  document.title = bride + ' & ' + groom + ' — Wedding';
+
+  // Date
+  if (dateVal) {
+    const d = new Date(dateVal);
+    const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    document.getElementById('cd-month').textContent = months[d.getMonth()];
+    document.getElementById('cd-day').textContent   = d.getDate();
+    document.getElementById('cd-year').textContent  = d.getFullYear();
+    document.getElementById('cf-date').textContent  = String(d.getDate()).padStart(2,'0') + ' · ' + String(d.getMonth()+1).padStart(2,'0') + ' · ' + String(d.getFullYear()).slice(2);
+    weddingTarget = d;
+  }
+
+  // Time & Venue
+  document.getElementById('cd-time').textContent   = 'At ' + time;
+  document.getElementById('d-venue').textContent   = venue;
+  document.getElementById('d-location').textContent= loc;
+
+  // Story
+  if (story) document.getElementById('story-text').textContent = story;
+
+  // Events
+  updateEvent(1); updateEvent(2); updateEvent(3);
+
+  // RSVP Button
+  const btn = document.getElementById('rsvp-btn');
+  if (gform) {
+    btn.href = gform;
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  } else {
+    btn.href = '#';
+    btn.style.opacity = '0.5';
+    btn.style.pointerEvents = 'none';
+  }
+}
+
+function updateEvent(n) {
+  const name = document.getElementById('e'+n+'-name').value;
+  const date = document.getElementById('e'+n+'-date').value;
+  const time = document.getElementById('e'+n+'-time').value;
+  const venue= document.getElementById('e'+n+'-venue').value;
+  const addr = document.getElementById('e'+n+'-addr').value;
+  if (name)  document.getElementById('d-e'+n).textContent = name;
+  const sub = [time, venue, addr].filter(Boolean).join(' · ');
+  if (sub)   document.getElementById('d-e'+n+'-sub').textContent = sub;
+}
+
+// ── RSVP BUTTON ──
+function doRsvp() {
+  const link = document.getElementById('rsvp-btn').href;
+  if (!link || link === '#' || link.endsWith('#')) {
+    showToast('Add Google Form link in Editor first!');
+    return false;
+  }
+  window.open(link, '_blank');
+  return false;
+}
+
+// ── COLORS ──
+function updateColors() {
+  const olive = document.getElementById('c-olive').value;
+  const burg  = document.getElementById('c-burg').value;
+  const bg    = document.getElementById('c-bg').value;
+  const card  = document.getElementById('c-card').value;
+  document.documentElement.style.setProperty('--olive', olive);
+  document.documentElement.style.setProperty('--olive-dark', bg);
+  document.documentElement.style.setProperty('--burgundy', burg);
+  document.documentElement.style.setProperty('--cream', card);
+}
+
+function applyTheme(t) {
+  const themes = {
+    'burgundy-olive': { olive:'#6B7A45', burg:'#7B1D2E', bg:'#4a5630', card:'#F8F3EA' },
+    'navy-gold':      { olive:'#2C4A7C', burg:'#C8A96E', bg:'#1A2F52', card:'#F5F0E8' },
+    'sage-blush':     { olive:'#8B9E7A', burg:'#C97B8A', bg:'#6B7D5A', card:'#FDF5F0' },
+    'forest-ivory':   { olive:'#3D5A3E', burg:'#8B6F4E', bg:'#2A3D2B', card:'#F7F3EC' },
+  };
+  const th = themes[t];
+  document.getElementById('c-olive').value = th.olive;
+  document.getElementById('c-burg').value  = th.burg;
+  document.getElementById('c-bg').value    = th.bg;
+  document.getElementById('c-card').value  = th.card;
+  updateColors();
+  showToast('Theme Applied!');
+}
+
+// ── PHOTOS ──
+function uploadEnvBg(input) {
+  if (!input.files[0]) return;
+  const r = new FileReader();
+  r.onload = e => {
+    document.querySelector('.env-body').style.background = `url(${e.target.result}) center/cover`;
+  };
+  r.readAsDataURL(input.files[0]);
+}
+
+function uploadGallery(input) {
+  const files = Array.from(input.files).slice(0,3);
+  const prev = document.getElementById('gallery-preview');
+  prev.innerHTML = '';
+  files.forEach((f,i) => {
+    const r = new FileReader();
+    r.onload = e => {
+      const img = document.getElementById('g'+(i+1));
+      if(img){ img.src = e.target.result; img.classList.add('loaded'); }
+      const div = document.createElement('div');
+      div.className='prev-item';
+      div.innerHTML=`<img src="${e.target.result}"><button onclick="removePhoto(${i+1},this.parentNode)">✕</button>`;
+      prev.appendChild(div);
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+function removePhoto(n, el) {
+  const img = document.getElementById('g'+n);
+  if(img){ img.src=''; img.classList.remove('loaded'); }
+  el.remove();
+}
+
+// ── COUNTDOWN ──
+let weddingTarget = new Date('2026-08-11T17:45:00');
+function tick() {
+  const diff = weddingTarget - new Date();
+  if (diff <= 0) { ['cd-days','cd-hrs','cd-min','cd-sec'].forEach(id => document.getElementById(id).textContent='00'); return; }
+  document.getElementById('cd-days').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cd-hrs').textContent  = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cd-min').textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cd-sec').textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick,1000);
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2500);
+}
+
+// ── SAVE FILE ──
+function saveFile() {
+  const doc = document.documentElement.cloneNode(true);
+  doc.querySelector('#editor-panel')?.remove();
+  doc.querySelector('#editor-toggle')?.remove();
+  doc.querySelector('#toast')?.remove();
+  const blob = new Blob(['<!DOCTYPE html>'+doc.outerHTML], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  const bride = document.getElementById('f-bride').value || 'Wedding';
+  const groom = document.getElementById('f-groom').value || 'Website';
+  a.download = bride+'_'+groom+'_Wedding.html';
+  a.click();
+  showToast('✓ Downloaded!');
+}
+
+// ── SCROLL REVEAL ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.style.opacity='1'; e.target.style.transform=e.target.dataset.rot||'rotate(0deg)'; } });
+}, {threshold:0.08});
+document.querySelectorAll('.card').forEach(c => {
+  c.dataset.rot = getComputedStyle(c).transform;
+  c.style.opacity='0';
+  c.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  obs.observe(c);
+});
+</script>
+
+<!-- BACK BUTTON -->
+<button id="back-btn" onclick="goBack()" title="Go Back">←</button>
+<div id="back-btn-tooltip">Go Back</div>
+
+</body>
+</html>
